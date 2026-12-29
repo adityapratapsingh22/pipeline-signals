@@ -1,0 +1,8 @@
+# Keep the deployment repository limited to the static showcase.
+/sales_deals_revenue.csv
+/sales_deals_revenue_cleaned.csv
+/sales_ML_Project_QUESTIONS.ipynb
+/sales_ml_capstone_complete.ipynb
+/sales_Project_Brief.docx
+/build_notebook.py
+/outputs/

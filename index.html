@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="A sales machine learning capstone exploring deal win prediction and revenue forecasting."
+    >
+    <meta name="theme-color" content="#101714">
+    <title>Pipeline Signals — Sales ML Capstone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Pipeline Signals home">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>PIPELINE<span class="brand-muted"> / SIGNALS</span></span>
+      </a>
+      <a class="top-link" href="#findings">Explore findings <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero section-wrap">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse"></span> SALES INTELLIGENCE · ML CAPSTONE</p>
+          <h1>Better signals.<br><span>Sharper forecasts.</span></h1>
+          <p class="hero-lede">
+            Can machine learning help sales teams understand which deals will close
+            and what revenue to expect? This project tests that question against
+            real-world CRM-style data—and is honest about where the signal runs out.
+          </p>
+          <a class="button" href="#findings">See what the models found <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-visual" aria-label="Illustration of a rising sales forecast">
+          <div class="visual-label">SIGNAL / 01</div>
+          <div class="chart">
+            <div class="chart-grid grid-one"></div>
+            <div class="chart-grid grid-two"></div>
+            <div class="chart-grid grid-three"></div>
+            <svg viewBox="0 0 460 260" role="img" aria-labelledby="chart-title">
+              <title id="chart-title">Illustrative rising forecast line</title>
+              <defs>
+                <linearGradient id="area-fill" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#b7f36b" stop-opacity=".24"></stop>
+                  <stop offset="100%" stop-color="#b7f36b" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <path class="chart-area" d="M8 218 C58 204 63 178 107 187 S164 172 193 151 S243 161 277 119 S333 130 359 86 S405 76 452 28 L452 260 L8 260 Z"></path>
+              <path class="chart-line" d="M8 218 C58 204 63 178 107 187 S164 172 193 151 S243 161 277 119 S333 130 359 86 S405 76 452 28"></path>
+              <circle class="chart-dot" cx="452" cy="28" r="6"></circle>
+            </svg>
+            <div class="chart-axis"><span>DISCOVERY</span><span>DECISION</span><span>CLOSE</span></div>
+          </div>
+          <div class="visual-foot"><span>DEAL OUTCOMES</span><span class="visual-value">IN FOCUS <span aria-hidden="true">↗</span></span></div>
+        </div>
+      </section>
+
+      <section class="stats section-wrap" aria-label="Project at a glance">
+        <div class="stat"><strong>5,566</strong><span>deals analyzed</span></div>
+        <div class="stat"><strong>25</strong><span>CRM-style fields</span></div>
+        <div class="stat"><strong>2</strong><span>prediction goals</span></div>
+        <div class="stat"><strong>1</strong><span>honest gap analysis</span></div>
+      </section>
+
+      <section class="section-wrap project-section">
+        <div class="section-heading">
+          <p class="eyebrow">01 / THE BRIEF</p>
+          <h2>One dataset.<br><span>Two business questions.</span></h2>
+        </div>
+        <div class="objective-grid">
+          <article class="objective-card">
+            <span class="card-index">A — CLASSIFICATION</span>
+            <h3>Will this deal close?</h3>
+            <p>Predict deal win or loss, then compare model scores with the CRM’s native probability-to-close baseline.</p>
+            <span class="tag">WIN / LOSS</span>
+          </article>
+          <article class="objective-card">
+            <span class="card-index">B — REGRESSION</span>
+            <h3>What revenue can we expect?</h3>
+            <p>Estimate final deal revenue while accounting for the discounting and competitive pressure hidden by flat heuristics.</p>
+            <span class="tag">REVENUE FORECAST</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="findings-section" id="findings">
+        <div class="section-wrap">
+          <div class="section-heading findings-heading">
+            <p class="eyebrow">02 / WHAT THE MODELS FOUND</p>
+            <h2>Progress, with<br><span>the caveats in view.</span></h2>
+            <p class="heading-note">Held-out test results from the tuned random forest classifier. Threshold choice changes the precision–recall trade-off.</p>
+          </div>
+
+          <div class="results-grid">
+            <article class="result-card result-featured">
+              <div class="result-top"><span>PARTNER + EVENT DEALS</span><span class="result-icon" aria-hidden="true">↗</span></div>
+              <div class="result-compare">
+                <div><span class="metric-label">CRM BASELINE AUC</span><strong>0.481</strong></div>
+                <span class="compare-arrow" aria-hidden="true">→</span>
+                <div><span class="metric-label">TUNED MODEL AUC</span><strong class="accent">0.663</strong></div>
+              </div>
+              <p>Clearer ranking signal for these channels than the near-random CRM baseline.</p>
+            </article>
+            <article class="result-card">
+              <div class="result-top"><span>F1 · TUNED THRESHOLD</span><span class="result-icon" aria-hidden="true">◉</span></div>
+              <strong class="big-metric">0.617</strong>
+              <p>At a 0.38 cutoff, recall rises to 0.884—but precision falls to 0.474. This is a trade-off, not a free win.</p>
+            </article>
+            <article class="result-card">
+              <div class="result-top"><span>REVENUE MODEL · 5-FOLD CV</span><span class="result-icon" aria-hidden="true">⌁</span></div>
+              <strong class="big-metric">R² 0.178</strong>
+              <p>Below the project’s 0.65 target. Zero-heavy revenue outcomes make direct pre-close prediction difficult.</p>
+            </article>
+          </div>
+          <p class="source-note">Metrics are transcribed from the capstone notebook. Model scores are exploratory and are not production forecasts.</p>
+        </div>
+      </section>
+
+      <section class="section-wrap levers-section">
+        <div class="section-heading">
+          <p class="eyebrow">03 / PRACTICAL TAKEAWAYS</p>
+          <h2>Signals worth<br><span>putting to work.</span></h2>
+        </div>
+        <div class="lever-list">
+          <article class="lever">
+            <span class="lever-number">01</span>
+            <div><h3>Bring in the decision maker</h3><p>Engagement with decision makers stands out across the models. Build an economic-buyer milestone into deal reviews.</p></div>
+            <span class="lever-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="lever">
+            <span class="lever-number">02</span>
+            <div><h3>Make competitive deals more deliberate</h3><p>Pair competitor-aware playbooks with tailored proposals and experienced-rep coaching.</p></div>
+            <span class="lever-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="lever">
+            <span class="lever-number">03</span>
+            <div><h3>Watch the clock—and the data</h3><p>Review stalled opportunities, monitor channel drift, and score deals from point-in-time CRM snapshots.</p></div>
+            <span class="lever-arrow" aria-hidden="true">↗</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="caveat-section">
+        <div class="section-wrap caveat-inner">
+          <span class="caveat-mark" aria-hidden="true">!</span>
+          <div>
+            <p class="eyebrow">BEFORE ANY PRODUCTION USE</p>
+            <h2>Good signal is not the whole story.</h2>
+            <p>Some fields—such as sales-cycle length and total activity—are only known late in a deal. Training on them can leak future information into an early-stage score. The source analysis also flags missing buyer, procurement, and competitor context, plus the need to monitor drift and recalibrate.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer section-wrap">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>PIPELINE<span class="brand-muted"> / SIGNALS</span></span>
+      </a>
+      <span class="footer-copy">SALES ML CAPSTONE · BUILT FOR THE NEXT BETTER QUESTION</span>
+      <a class="back-top" href="#top">BACK TO TOP ↑</a>
+    </footer>
+  </body>
+</html>
